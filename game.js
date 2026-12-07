@@ -391,7 +391,7 @@ async function bootstrapCommon(){
   const row = localTotals[0];
   COMMON.totals.pool       = row.pool_points || 0;
   COMMON.totals.spent      = row.spent || 0;
-  COMMON.totals.totalLocal = Math.min(240, row.total_local || 0);
+  COMMON.totals.totalLocal = Math.min(240, Math.max(0, row.total_local || 0));
 
   COMMON.local = { id: row.local_team_id, name: await labelTeam(row.local_team_id) };
   COMMON.pool  = { id: row.pool_team_id,  name: await labelTeam(row.pool_team_id)  };
