@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.4"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           details: Json | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor: string
@@ -44,6 +45,7 @@ export type Database = {
           last_seen: string | null
           last_uid: string | null
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           last_seen?: string | null
@@ -66,6 +68,7 @@ export type Database = {
           student_id: number | null
           team_id: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           card_role?: string
@@ -134,6 +137,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           difficulty: string
@@ -208,6 +212,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -248,6 +253,7 @@ export type Database = {
           student_name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           difficulty?: string | null
@@ -308,6 +314,49 @@ export type Database = {
           },
         ]
       }
+      game_scores_orbit_archive: {
+        Row: {
+          actor: string | null
+          archived_at: string | null
+          created_at: string | null
+          difficulty: string | null
+          id: number
+          local_team_id: number | null
+          local_team_name: string | null
+          score: number | null
+          student_id: number | null
+          student_name: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          archived_at?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          id?: number
+          local_team_id?: number | null
+          local_team_name?: string | null
+          score?: number | null
+          student_id?: number | null
+          student_name?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          actor?: string | null
+          archived_at?: string | null
+          created_at?: string | null
+          difficulty?: string | null
+          id?: number
+          local_team_id?: number | null
+          local_team_name?: string | null
+          score?: number | null
+          student_id?: number | null
+          student_name?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       game_scores_road: {
         Row: {
           created_at: string
@@ -320,6 +369,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           difficulty: string
@@ -394,6 +444,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -434,6 +485,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           difficulty: string
@@ -508,6 +560,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -548,6 +601,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           difficulty: string
@@ -622,6 +676,7 @@ export type Database = {
           student_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -656,6 +711,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id: string
@@ -675,6 +731,7 @@ export type Database = {
           id: number
           name: string
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
           class?: string | null
@@ -695,6 +752,7 @@ export type Database = {
           student_id: number
           team_id: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           student_id: number
@@ -755,6 +813,7 @@ export type Database = {
           teacher_id: string | null
           tx_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delta: number
@@ -836,6 +895,7 @@ export type Database = {
           teacher_id: string | null
           tx_type: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -872,6 +932,7 @@ export type Database = {
           parent_global_id: number | null
           scope: string | null
         }
+        ComputedFields: never
         Insert: {
           class?: string | null
           id?: number
@@ -920,6 +981,7 @@ export type Database = {
           student_id: number | null
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delta: number
@@ -967,6 +1029,7 @@ export type Database = {
           student_id: number | null
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string | null
           archived_at?: string
@@ -998,6 +1061,7 @@ export type Database = {
           points: number | null
           student_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "transactions_student_id_fkey"
@@ -1022,6 +1086,7 @@ export type Database = {
           student_id: number | null
           student_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "game_scores_local_team_id_fkey"
@@ -1065,6 +1130,7 @@ export type Database = {
           points: number | null
           team_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "team_members_team_id_fkey"
@@ -1097,6 +1163,7 @@ export type Database = {
           pool_team_id: number | null
           spent_by_local: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       team_local_spend: {
@@ -1104,6 +1171,7 @@ export type Database = {
           local_team_id: number | null
           spent: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "team_pool_tx_local_team_id_fkey"
@@ -1136,6 +1204,7 @@ export type Database = {
           student_id: number | null
           team_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "team_members_team_id_fkey"
@@ -1165,6 +1234,7 @@ export type Database = {
           points: number | null
           pool_team_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "team_pool_tx_pool_team_id_fkey"
@@ -1194,6 +1264,7 @@ export type Database = {
           earned: number | null
           pool_team_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "team_pool_tx_pool_team_id_fkey"
@@ -1250,6 +1321,17 @@ export type Database = {
           team_best: number
         }[]
       }
+      game_local_team_leaderboard_orbit: {
+        Args: { _limit?: number }
+        Returns: {
+          best_student_name: string
+          local_team_id: number
+          local_team_name: string
+          pool_team_id: number
+          pool_team_name: string
+          team_best: number
+        }[]
+      }
       game_local_team_leaderboard_road: {
         Args: { _limit?: number }
         Returns: {
@@ -1284,7 +1366,7 @@ export type Database = {
         }[]
       }
       get_my_local_total: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           local_team_id: number
           pool_points: number
@@ -1301,6 +1383,15 @@ export type Database = {
       student_can_read_team: {
         Args: { _team_id: number; _uid: string }
         Returns: boolean
+      }
+      team_local_earn_adjust: {
+        Args: {
+          _amount: number
+          _device_id?: string
+          _local_team_id: number
+          _reason?: string
+        }
+        Returns: Json
       }
       team_local_spend_adjust: {
         Args: {
@@ -1350,12 +1441,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1379,11 +1470,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1404,11 +1495,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1429,11 +1520,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1446,11 +1537,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
